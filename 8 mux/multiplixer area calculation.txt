@@ -1,0 +1,36 @@
+
+2.25. Printing statistics.
+
+=== mux8 ===
+
+        +----------Local Count, excluding submodules.
+        | 
+        9 wires
+       18 wire bits
+        3 public wires
+       12 public wire bits
+        3 ports
+       12 port bits
+        7 cells
+        7   $_MUX_
+
+2.26. Executing CHECK pass (checking for obvious problems).
+Checking module mux8...
+Found and reported 0 problems.
+
+-- Running command `stat' --
+
+3. Printing statistics.
+
+=== mux8 ===
+
+        +----------Local Count, excluding submodules.
+        | 
+        9 wires
+       18 wire bits
+        3 public wires
+       12 public wire bits
+        3 ports
+       12 port bits
+        7 cells
+        7   $_MUX_
