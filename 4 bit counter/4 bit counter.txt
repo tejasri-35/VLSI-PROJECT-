@@ -1,0 +1,26 @@
+design.sv
+module updown (
+  input  logic clk, rst_n, up,
+  output logic [3:0] count
+);
+  always_ff @(posedge clk or negedge rst_n)
+    if (!rst_n) count <= 4'd0;
+    else        count <= up ? count + 4'd1 : count - 4'd1;
+endmodule
+
+
+
+testbench.sv
+module tb;
+  logic clk = 0, rst_n, up; logic [3:0] count;
+  updown dut (.*);
+  always #5 clk = ~clk;
+  initial begin
+    $dumpfile("wave.vcd"); $dumpvars(0, tb);
+    rst_n = 0; up = 1; #12 rst_n = 1;
+    repeat (6) @(posedge clk);
+    up = 0; repeat (9) @(posedge clk);
+    $finish;
+  end
+  always @(posedge clk) if (rst_n) $display("up=%b count=%0d", up, count);
+endmodule
